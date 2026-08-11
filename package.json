@@ -1,0 +1,14 @@
+{
+  "name": "rewind-room",
+  "version": "1.0.0",
+  "description": "REWIND. -- a 90s-kid nostalgia listening room + video watchparty with live chat",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "nanoid": "^4.0.2",
+    "socket.io": "^4.7.5"
+  }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>REWIND. — 90s listening room &amp; watchparty</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="crt-overlay"></div>
+<div class="grid-floor"></div>
+
+<!-- ============================= LANDING ============================= -->
+<section id="screen-landing" class="screen">
+  <div class="landing-wrap">
+    <div class="logo-block">
+      <h1 class="logo">REWIND<span class="blink">.</span></h1>
+      <p class="tagline">a 90s-kid hangout &middot; songs on loop &middot; watchparty for the funny clips &middot; live chat the whole time</p>
+    </div>
+
+    <div class="panel identity-panel">
+      <h2 class="panel-title">who's this?</h2>
+      <input id="nickname" class="retro-input" maxlength="24" placeholder="pick a nickname..." />
+      <div class="avatar-row" id="avatar-row"></div>
+    </div>
+
+    <div class="panel rooms-panel">
+      <div class="rooms-panel-head">
+        <h2 class="panel-title">rooms on air</h2>
+        <button id="btn-new-room" class="btn-ghost">+ start a room</button>
+      </div>
+      <div id="room-list" class="room-list">
+        <p class="empty-hint">loading rooms&hellip;</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- new room modal -->
+  <div id="new-room-modal" class="modal hidden">
+    <div class="modal-card panel">
+      <h2 class="panel-title">start a room</h2>
+      <input id="new-room-name" class="retro-input" maxlength="40" placeholder="room name, e.g. Slumber Party" />
+      <div class="mood-row">
+        <button class="mood-btn" data-mood="music">🎵 Music Lounge</button>
+        <button class="mood-btn" data-mood="watch">🎬 Watch Party</button>
+        <button class="mood-btn active" data-mood="mixed">📼 Both</button>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-cancel-room" class="btn-ghost">cancel</button>
+        <button id="btn-create-room" class="btn-solid">create + join</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ROOM =============================== -->
+<section id="screen-room" class="screen hidden">
+  <header class="room-header">
+    <button id="btn-leave" class="btn-ghost small">&larr; leave</button>
+    <div class="room-title-block">
+      <span id="room-mood-emoji">📼</span>
+      <h1 id="room-title">Room</h1>
+    </div>
+    <div class="room-users" id="room-users-count">👀 0 here</div>
+  </header>
+
+  <main class="room-main">
+    <div class="player-col">
+      <div class="player-frame">
+        <div id="reaction-layer" class="reaction-layer"></div>
+        <div id="yt-player"></div>
+        <div id="player-empty" class="player-empty">
+          <p>nothing queued yet.</p>
+          <p class="dim">paste a YouTube link below to start the vibe.</p>
+        </div>
+      </div>
+
+      <div class="now-playing-bar">
+        <div class="now-playing-info">
+          <span class="np-label">now playing</span>
+          <span id="np-title">—</span>
+        </div>
+        <div class="player-controls">
+          <button id="btn-playpause" class="btn-ghost small" title="host only">⏯</button>
+          <button id="btn-skip" class="btn-ghost small">⏭ skip <span id="skip-votes"></span></button>
+        </div>
+      </div>
+
+      <div class="reactions-bar">
+        <button class="react-btn" data-emoji="😂">😂</button>
+        <button class="react-btn" data-emoji="🔥">🔥</button>
+        <button class="react-btn" data-emoji="😭">😭</button>
+        <button class="react-btn" data-emoji="💀">💀</button>
+        <button class="react-btn" data-emoji="📼">📼</button>
+        <button class="react-btn" data-emoji="👏">👏</button>
+      </div>
+
+      <div class="panel queue-panel">
+        <h2 class="panel-title">queue</h2>
+        <form id="queue-form" class="queue-form">
+          <input id="queue-url" class="retro-input" placeholder="paste a YouTube link or shorts URL..." />
+          <input id="queue-title" class="retro-input" placeholder="title (optional)" />
+          <select id="queue-type" class="retro-input">
+            <option value="song">🎵 song</option>
+            <option value="clip">🎬 clip</option>
+          </select>
+          <button type="submit" class="btn-solid small">add</button>
+        </form>
+        <ul id="queue-list" class="queue-list"></ul>
+      </div>
+    </div>
+
+    <aside class="chat-col panel">
+      <h2 class="panel-title">chat</h2>
+      <div id="chat-messages" class="chat-messages"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" class="retro-input" maxlength="500" placeholder="say something..." autocomplete="off" />
+        <button type="submit" class="btn-solid small">send</button>
+      </form>
+      <div class="user-list" id="user-list"></div>
+    </aside>
+  </main>
+</section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="/app.js"></script>
+</body>
+</html>
